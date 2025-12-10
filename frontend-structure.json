@@ -1,0 +1,815 @@
+{
+    "projectName": "supply-chain-frontend",
+    "framework": "Next.js 14 (App Router)",
+    "language": "TypeScript",
+    "styling": "Tailwind CSS",
+    "stateManagement": "React Context API + Custom Hooks",
+    "structure": {
+        "app": {
+            "description": "Next.js App Router directory",
+            "files": {
+                "layout.tsx": "Root layout with providers and global navigation",
+                "page.tsx": "Landing page / Home",
+                "globals.css": "Global styles and Tailwind imports",
+                "error.tsx": "Global error boundary",
+                "loading.tsx": "Global loading component"
+            },
+            "directories": {
+                "(auth)": {
+                    "description": "Authentication route group",
+                    "files": {
+                        "layout.tsx": "Auth layout (centered, no navigation)"
+                    },
+                    "subdirectories": {
+                        "login": {
+                            "files": {
+                                "page.tsx": "Login page"
+                            }
+                        },
+                        "register": {
+                            "files": {
+                                "page.tsx": "Registration page"
+                            }
+                        },
+                        "verify-otp": {
+                            "files": {
+                                "page.tsx": "OTP verification page"
+                            }
+                        }
+                    }
+                },
+                "(dashboard)": {
+                    "description": "Protected dashboard routes with shared layout",
+                    "files": {
+                        "layout.tsx": "Dashboard layout with sidebar navigation"
+                    },
+                    "subdirectories": {
+                        "dashboard": {
+                            "files": {
+                                "page.tsx": "Main dashboard (role-based content)"
+                            }
+                        },
+                        "profile": {
+                            "files": {
+                                "page.tsx": "User profile page"
+                            }
+                        },
+                        "customer": {
+                            "description": "Customer-specific routes",
+                            "subdirectories": {
+                                "products": {
+                                    "files": {
+                                        "page.tsx": "Browse available products"
+                                    }
+                                },
+                                "orders": {
+                                    "files": {
+                                        "page.tsx": "My orders list"
+                                    },
+                                    "subdirectories": {
+                                        "[id]": {
+                                            "files": {
+                                                "page.tsx": "Order details and tracking"
+                                            }
+                                        }
+                                    }
+                                },
+                                "verify": {
+                                    "files": {
+                                        "page.tsx": "QR code scanner for product verification"
+                                    }
+                                },
+                                "role-request": {
+                                    "files": {
+                                        "page.tsx": "Request to become Supplier/Distributor"
+                                    }
+                                }
+                            }
+                        },
+                        "supplier": {
+                            "description": "Supplier-specific routes",
+                            "subdirectories": {
+                                "profile": {
+                                    "files": {
+                                        "page.tsx": "Supplier profile management"
+                                    }
+                                },
+                                "products": {
+                                    "files": {
+                                        "page.tsx": "Product management (list, create, edit)"
+                                    }
+                                },
+                                "inventory": {
+                                    "files": {
+                                        "page.tsx": "Inventory management"
+                                    }
+                                },
+                                "orders": {
+                                    "files": {
+                                        "page.tsx": "Received orders list"
+                                    },
+                                    "subdirectories": {
+                                        "[id]": {
+                                            "files": {
+                                                "page.tsx": "Order details with approve/reject actions"
+                                            }
+                                        }
+                                    }
+                                },
+                                "transporters": {
+                                    "files": {
+                                        "page.tsx": "Transporter management"
+                                    }
+                                },
+                                "warehouse": {
+                                    "files": {
+                                        "page.tsx": "Warehouse details"
+                                    }
+                                }
+                            }
+                        },
+                        "distributor": {
+                            "description": "Distributor-specific routes",
+                            "subdirectories": {
+                                "profile": {
+                                    "files": {
+                                        "page.tsx": "Distributor profile management"
+                                    }
+                                },
+                                "orders": {
+                                    "subdirectories": {
+                                        "assigned": {
+                                            "files": {
+                                                "page.tsx": "Orders assigned to me"
+                                            }
+                                        },
+                                        "held": {
+                                            "files": {
+                                                "page.tsx": "Orders I'm currently holding"
+                                            }
+                                        },
+                                        "[id]": {
+                                            "files": {
+                                                "page.tsx": "Order leg details with actions"
+                                            }
+                                        }
+                                    }
+                                },
+                                "transporters": {
+                                    "files": {
+                                        "page.tsx": "Transporter management"
+                                    }
+                                },
+                                "legs": {
+                                    "files": {
+                                        "page.tsx": "Outgoing delivery legs"
+                                    }
+                                }
+                            }
+                        },
+                        "admin": {
+                            "description": "Admin-specific routes",
+                            "subdirectories": {
+                                "users": {
+                                    "files": {
+                                        "page.tsx": "All users list"
+                                    }
+                                },
+                                "role-requests": {
+                                    "files": {
+                                        "page.tsx": "Pending role requests"
+                                    },
+                                    "subdirectories": {
+                                        "[id]": {
+                                            "files": {
+                                                "page.tsx": "Role request details and approval"
+                                            }
+                                        }
+                                    }
+                                },
+                                "orders": {
+                                    "files": {
+                                        "page.tsx": "All orders overview"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "api": {
+                    "description": "API route handlers (if needed for server-side operations)",
+                    "subdirectories": {
+                        "auth": {
+                            "files": {
+                                "route.ts": "Auth proxy routes (optional)"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "components": {
+            "description": "Reusable React components",
+            "subdirectories": {
+                "ui": {
+                    "description": "Base UI components (shadcn/ui style)",
+                    "files": {
+                        "Button.tsx": "Button component with variants",
+                        "Input.tsx": "Input field component",
+                        "Card.tsx": "Card container component",
+                        "Badge.tsx": "Badge for status display",
+                        "Table.tsx": "Data table component",
+                        "Dialog.tsx": "Modal dialog component",
+                        "Alert.tsx": "Alert/notification component",
+                        "Spinner.tsx": "Loading spinner",
+                        "Select.tsx": "Select dropdown component",
+                        "Tabs.tsx": "Tab navigation component",
+                        "Toast.tsx": "Toast notification",
+                        "Avatar.tsx": "User avatar component",
+                        "Dropdown.tsx": "Dropdown menu component",
+                        "Textarea.tsx": "Textarea component",
+                        "Label.tsx": "Form label component",
+                        "Skeleton.tsx": "Loading skeleton"
+                    }
+                },
+                "layout": {
+                    "description": "Layout components",
+                    "files": {
+                        "Header.tsx": "Main header/navbar",
+                        "Sidebar.tsx": "Dashboard sidebar navigation",
+                        "Footer.tsx": "Footer component",
+                        "DashboardLayout.tsx": "Dashboard wrapper",
+                        "AuthLayout.tsx": "Auth pages wrapper",
+                        "Container.tsx": "Page container with max-width"
+                    }
+                },
+                "auth": {
+                    "description": "Authentication components",
+                    "files": {
+                        "LoginForm.tsx": "Login form",
+                        "RegisterForm.tsx": "Registration form",
+                        "OTPVerificationForm.tsx": "OTP input and verification",
+                        "ProtectedRoute.tsx": "Route protection HOC",
+                        "RoleGuard.tsx": "Role-based access component"
+                    }
+                },
+                "customer": {
+                    "description": "Customer-specific components",
+                    "files": {
+                        "ProductCard.tsx": "Product display card",
+                        "ProductList.tsx": "Products grid/list",
+                        "OrderCard.tsx": "Order summary card",
+                        "OrderTracker.tsx": "Visual order tracking timeline",
+                        "QRScanner.tsx": "QR code scanner component",
+                        "VerificationResult.tsx": "Product verification display",
+                        "PlaceOrderForm.tsx": "Order placement form",
+                        "RoleRequestForm.tsx": "Role upgrade request form"
+                    }
+                },
+                "supplier": {
+                    "description": "Supplier-specific components",
+                    "files": {
+                        "ProductForm.tsx": "Add/edit product form",
+                        "InventoryTable.tsx": "Inventory data table",
+                        "OrdersList.tsx": "Incoming orders list",
+                        "OrderApprovalCard.tsx": "Order with approve/reject actions",
+                        "TransporterForm.tsx": "Add/edit transporter",
+                        "TransportersList.tsx": "Transporters table",
+                        "WarehouseForm.tsx": "Warehouse details form",
+                        "QRGenerator.tsx": "Generate QR codes for orders",
+                        "DistributorSelector.tsx": "Select distributor for order"
+                    }
+                },
+                "distributor": {
+                    "description": "Distributor-specific components",
+                    "files": {
+                        "AssignedOrdersList.tsx": "Orders assigned to distributor",
+                        "OrderLegCard.tsx": "Order leg with action buttons",
+                        "ForwardOrderForm.tsx": "Forward order to another distributor",
+                        "TransporterForm.tsx": "Add/edit transporter",
+                        "LegTimeline.tsx": "Delivery leg progress timeline"
+                    }
+                },
+                "admin": {
+                    "description": "Admin-specific components",
+                    "files": {
+                        "UsersTable.tsx": "All users data table",
+                        "RoleRequestCard.tsx": "Role request with approve/reject",
+                        "RoleRequestsList.tsx": "Pending requests list",
+                        "SystemStats.tsx": "Dashboard statistics cards"
+                    }
+                },
+                "shared": {
+                    "description": "Shared components across roles",
+                    "files": {
+                        "UserMenu.tsx": "User dropdown menu",
+                        "NotificationBell.tsx": "Notifications dropdown",
+                        "SearchBar.tsx": "Search input component",
+                        "Pagination.tsx": "Pagination controls",
+                        "EmptyState.tsx": "Empty state placeholder",
+                        "ErrorBoundary.tsx": "Error boundary wrapper",
+                        "ConfirmDialog.tsx": "Confirmation modal",
+                        "FormField.tsx": "Reusable form field wrapper",
+                        "StatusBadge.tsx": "Status indicator badge",
+                        "DateDisplay.tsx": "Formatted date display"
+                    }
+                }
+            }
+        },
+        "lib": {
+            "description": "Core utilities and configurations",
+            "files": {
+                "axios.ts": "Axios instance with interceptors",
+                "utils.ts": "Common utility functions (cn, formatters)",
+                "constants.ts": "App constants and enums",
+                "validations.ts": "Client-side validation schemas (Zod)",
+                "cn.ts": "Class name utility (clsx + tailwind-merge)"
+            }
+        },
+        "services": {
+            "description": "API service layer",
+            "files": {
+                "authService.ts": "Authentication API calls",
+                "userService.ts": "User management API",
+                "roleRequestService.ts": "Role request API",
+                "supplierService.ts": "Supplier operations API",
+                "distributorService.ts": "Distributor operations API",
+                "orderService.ts": "Order management API",
+                "productService.ts": "Product API calls",
+                "inventoryService.ts": "Inventory API",
+                "transporterService.ts": "Transporter API",
+                "verificationService.ts": "QR verification API",
+                "trackingService.ts": "Order tracking API"
+            }
+        },
+        "context": {
+            "description": "React Context providers",
+            "files": {
+                "AuthContext.tsx": "Authentication state and methods",
+                "ToastContext.tsx": "Toast notifications state",
+                "ThemeContext.tsx": "Theme (light/dark) state"
+            }
+        },
+        "hooks": {
+            "description": "Custom React hooks",
+            "files": {
+                "useAuth.ts": "Authentication hook",
+                "useToast.ts": "Toast notifications hook",
+                "useDebounce.ts": "Debounce hook for search",
+                "useLocalStorage.ts": "Local storage hook",
+                "useFetch.ts": "Data fetching hook",
+                "useInfiniteScroll.ts": "Infinite scroll hook",
+                "useClickOutside.ts": "Click outside detection",
+                "useMediaQuery.ts": "Responsive breakpoint hook",
+                "useForm.ts": "Form state management hook"
+            }
+        },
+        "types": {
+            "description": "TypeScript type definitions",
+            "files": {
+                "user.types.ts": "User and auth types",
+                "order.types.ts": "Order and leg types",
+                "product.types.ts": "Product and inventory types",
+                "roleRequest.types.ts": "Role request types",
+                "api.types.ts": "API response types",
+                "common.types.ts": "Common/shared types",
+                "enums.ts": "Enums (OrderStatus, Role, etc.)"
+            }
+        },
+        "middleware": {
+            "description": "Next.js middleware",
+            "files": {
+                "middleware.ts": "Route protection and redirects"
+            }
+        },
+        "public": {
+            "description": "Static assets",
+            "subdirectories": {
+                "images": {
+                    "files": {
+                        "logo.svg": "App logo",
+                        "placeholder.png": "Product placeholder"
+                    }
+                },
+                "icons": {
+                    "files": {
+                        "favicon.ico": "Favicon"
+                    }
+                }
+            }
+        },
+        "config": {
+            "description": "Configuration files",
+            "files": {
+                "routes.ts": "Route paths constants",
+                "api.config.ts": "API endpoints configuration",
+                "navigation.ts": "Navigation menu structure by role"
+            }
+        }
+    },
+    "dependencies": {
+        "production": [
+            "next@14",
+            "react@18",
+            "react-dom@18",
+            "typescript",
+            "@types/react",
+            "@types/node",
+            "axios",
+            "clsx",
+            "tailwind-merge",
+            "zod",
+            "react-hook-form",
+            "@hookform/resolvers",
+            "date-fns",
+            "lucide-react",
+            "qr-scanner",
+            "qrcode",
+            "react-qr-scanner",
+            "recharts",
+            "js-cookie",
+            "@types/js-cookie"
+        ],
+        "development": [
+            "tailwindcss",
+            "postcss",
+            "autoprefixer",
+            "eslint",
+            "eslint-config-next",
+            "@tailwindcss/forms",
+            "prettier",
+            "prettier-plugin-tailwindcss"
+        ]
+    },
+    "pages": {
+        "public": [
+            {
+                "path": "/",
+                "name": "Landing Page",
+                "description": "Public homepage with features and call-to-action"
+            },
+            {
+                "path": "/login",
+                "name": "Login",
+                "description": "User login form"
+            },
+            {
+                "path": "/register",
+                "name": "Register",
+                "description": "User registration with email verification"
+            },
+            {
+                "path": "/verify-otp",
+                "name": "Verify OTP",
+                "description": "OTP verification page"
+            }
+        ],
+        "customer": [
+            {
+                "path": "/dashboard",
+                "name": "Customer Dashboard",
+                "description": "Overview of orders and quick actions"
+            },
+            {
+                "path": "/customer/products",
+                "name": "Browse Products",
+                "description": "Browse and search available products"
+            },
+            {
+                "path": "/customer/orders",
+                "name": "My Orders",
+                "description": "List of all orders placed"
+            },
+            {
+                "path": "/customer/orders/[id]",
+                "name": "Order Details",
+                "description": "Detailed order view with tracking"
+            },
+            {
+                "path": "/customer/verify",
+                "name": "Verify Product",
+                "description": "Scan QR code to verify product authenticity"
+            },
+            {
+                "path": "/customer/role-request",
+                "name": "Role Request",
+                "description": "Request to become Supplier or Distributor"
+            }
+        ],
+        "supplier": [
+            {
+                "path": "/dashboard",
+                "name": "Supplier Dashboard",
+                "description": "Overview of orders, inventory, and stats"
+            },
+            {
+                "path": "/supplier/profile",
+                "name": "Supplier Profile",
+                "description": "Manage business profile and warehouse"
+            },
+            {
+                "path": "/supplier/products",
+                "name": "Products",
+                "description": "Manage product catalog"
+            },
+            {
+                "path": "/supplier/inventory",
+                "name": "Inventory",
+                "description": "Stock management"
+            },
+            {
+                "path": "/supplier/orders",
+                "name": "Orders",
+                "description": "Incoming orders to process"
+            },
+            {
+                "path": "/supplier/orders/[id]",
+                "name": "Order Management",
+                "description": "Approve/reject and assign distributors"
+            },
+            {
+                "path": "/supplier/transporters",
+                "name": "Transporters",
+                "description": "Manage delivery personnel"
+            },
+            {
+                "path": "/supplier/warehouse",
+                "name": "Warehouse",
+                "description": "Warehouse details and management"
+            }
+        ],
+        "distributor": [
+            {
+                "path": "/dashboard",
+                "name": "Distributor Dashboard",
+                "description": "Overview of assigned deliveries"
+            },
+            {
+                "path": "/distributor/profile",
+                "name": "Distributor Profile",
+                "description": "Manage business profile and service area"
+            },
+            {
+                "path": "/distributor/orders/assigned",
+                "name": "Assigned Orders",
+                "description": "Pending delivery assignments"
+            },
+            {
+                "path": "/distributor/orders/held",
+                "name": "Held Orders",
+                "description": "Orders currently in possession"
+            },
+            {
+                "path": "/distributor/orders/[id]",
+                "name": "Order Leg Details",
+                "description": "Accept, ship, or forward deliveries"
+            },
+            {
+                "path": "/distributor/transporters",
+                "name": "Transporters",
+                "description": "Manage delivery personnel"
+            },
+            {
+                "path": "/distributor/legs",
+                "name": "Outgoing Legs",
+                "description": "Track sent deliveries"
+            }
+        ],
+        "admin": [
+            {
+                "path": "/dashboard",
+                "name": "Admin Dashboard",
+                "description": "System overview and statistics"
+            },
+            {
+                "path": "/admin/users",
+                "name": "Users",
+                "description": "Manage all system users"
+            },
+            {
+                "path": "/admin/role-requests",
+                "name": "Role Requests",
+                "description": "Approve/reject role upgrade requests"
+            },
+            {
+                "path": "/admin/role-requests/[id]",
+                "name": "Role Request Details",
+                "description": "Review and approve role request"
+            },
+            {
+                "path": "/admin/orders",
+                "name": "All Orders",
+                "description": "Monitor all orders in the system"
+            }
+        ],
+        "shared": [
+            {
+                "path": "/profile",
+                "name": "User Profile",
+                "description": "Edit personal information"
+            }
+        ]
+    },
+    "apiIntegration": {
+        "baseURL": "http://localhost:3000/api",
+        "endpoints": {
+            "auth": {
+                "register": "POST /auth/register",
+                "verifyOtp": "POST /auth/verify-otp",
+                "login": "POST /auth/login",
+                "logout": "POST /auth/logout",
+                "getCurrentUser": "GET /auth/me"
+            },
+            "user": {
+                "getUser": "GET /user",
+                "updateUser": "PUT /user",
+                "deleteUser": "DELETE /user",
+                "getAllUsers": "GET /user/all"
+            },
+            "roleRequest": {
+                "create": "POST /role-request",
+                "getMyRequests": "GET /role-request/me",
+                "getAll": "GET /role-request/all",
+                "getPending": "GET /role-request/pending",
+                "getById": "GET /role-request/:id",
+                "updateStatus": "PATCH /role-request/:id/status",
+                "delete": "DELETE /role-request/:id"
+            },
+            "supplier": {
+                "getProfile": "GET /supplier/profile",
+                "updateProfile": "PUT /supplier/profile",
+                "updateWarehouse": "PUT /supplier/warehouse",
+                "getProducts": "GET /supplier/products",
+                "createProduct": "POST /supplier/products",
+                "updateProduct": "PUT /supplier/products/:id",
+                "deleteProduct": "DELETE /supplier/products/:id",
+                "getInventory": "GET /supplier/inventory",
+                "addInventory": "POST /supplier/inventory",
+                "updateInventory": "PUT /supplier/inventory/:id",
+                "deleteInventory": "DELETE /supplier/inventory/:id",
+                "getTransporters": "GET /supplier/transporters",
+                "createTransporter": "POST /supplier/transporters",
+                "updateTransporter": "PUT /supplier/transporters/:id",
+                "deleteTransporter": "DELETE /supplier/transporters/:id",
+                "getOrders": "GET /supplier/orders",
+                "getDistributors": "GET /supplier/distributors"
+            },
+            "distributor": {
+                "getProfile": "GET /distributor/profile",
+                "updateProfile": "PUT /distributor/profile",
+                "getTransporters": "GET /distributor/transporters",
+                "createTransporter": "POST /distributor/transporters",
+                "updateTransporter": "PUT /distributor/transporters/:id",
+                "deleteTransporter": "DELETE /distributor/transporters/:id",
+                "getAssignedOrders": "GET /distributor/orders/assigned",
+                "getHeldOrders": "GET /distributor/orders/held",
+                "acceptDelivery": "POST /distributor/legs/:legId/accept",
+                "rejectDelivery": "POST /distributor/legs/:legId/reject",
+                "confirmReceipt": "POST /distributor/legs/:legId/confirm-receipt",
+                "shipForward": "POST /distributor/legs/:legId/ship",
+                "forwardOrder": "POST /distributor/orders/:orderId/forward",
+                "getOutgoingLegs": "GET /distributor/legs/outgoing",
+                "getLegById": "GET /distributor/legs/:legId",
+                "getAllDistributors": "GET /distributor/distributors"
+            },
+            "order": {
+                "getProducts": "GET /order/products",
+                "createOrder": "POST /order",
+                "getMyOrders": "GET /order/my-orders",
+                "getOrderById": "GET /order/:id",
+                "cancelOrder": "POST /order/:id/cancel",
+                "confirmDelivery": "POST /order/:id/confirm-delivery",
+                "approveOrder": "POST /order/:id/approve",
+                "rejectOrder": "POST /order/:id/reject",
+                "reassignOrder": "POST /order/:id/reassign",
+                "shipOrder": "POST /order/:id/legs/:legId/ship"
+            },
+            "verification": {
+                "verifyQR": "GET /verify?token=...",
+                "getOrderQR": "GET /verify/order/:id/qr"
+            }
+        }
+    },
+    "features": {
+        "authentication": [
+            "Email/Password registration",
+            "OTP email verification",
+            "JWT-based login",
+            "Persistent sessions (cookies)",
+            "Auto-logout on token expiry",
+            "Protected routes"
+        ],
+        "roleManagement": [
+            "Multi-role support (Admin, Supplier, Distributor, Customer)",
+            "Role upgrade requests",
+            "Admin approval workflow",
+            "Role-based UI rendering",
+            "Role-specific navigation"
+        ],
+        "customerFeatures": [
+            "Browse products with filters",
+            "Place orders",
+            "Track order status",
+            "QR code scanning for verification",
+            "Order history",
+            "Request role upgrade"
+        ],
+        "supplierFeatures": [
+            "Manage business profile",
+            "Product catalog management",
+            "Inventory tracking",
+            "Order approval workflow",
+            "Distributor assignment",
+            "Transporter management",
+            "QR code generation",
+            "Warehouse management"
+        ],
+        "distributorFeatures": [
+            "Accept/reject deliveries",
+            "Confirm receipt",
+            "Forward orders",
+            "Ship orders",
+            "Track delivery legs",
+            "Transporter management",
+            "Multi-hop delivery support"
+        ],
+        "adminFeatures": [
+            "User management",
+            "Role request approval",
+            "System monitoring",
+            "Order oversight"
+        ],
+        "shared": [
+            "Responsive design",
+            "Dark mode support",
+            "Toast notifications",
+            "Form validation",
+            "Error handling",
+            "Loading states",
+            "Search and filters",
+            "Pagination"
+        ]
+    },
+    "styling": {
+        "approach": "Tailwind CSS + Component library",
+        "colorScheme": {
+            "primary": "Blue (#3B82F6)",
+            "secondary": "Slate (#64748B)",
+            "success": "Green (#10B981)",
+            "warning": "Yellow (#F59E0B)",
+            "error": "Red (#EF4444)",
+            "info": "Cyan (#06B6D4)"
+        },
+        "components": "Custom components with Tailwind (shadcn/ui style)"
+    },
+    "stateManagement": {
+        "global": "React Context API (Auth, Toast, Theme)",
+        "local": "useState + useReducer",
+        "server": "Custom hooks with axios (useFetch, useMutation)",
+        "forms": "react-hook-form + zod validation"
+    },
+    "routing": {
+        "type": "Next.js App Router (file-based)",
+        "protection": "middleware.ts + RoleGuard components",
+        "redirects": "Automatic based on role"
+    },
+    "errorHandling": {
+        "global": "Error boundaries",
+        "api": "Axios interceptors",
+        "forms": "Field-level validation with error messages",
+        "toasts": "User-friendly error notifications"
+    },
+    "performance": {
+        "optimization": [
+            "Server Components where possible",
+            "Client Components for interactivity",
+            "Image optimization with next/image",
+            "Code splitting by route",
+            "Lazy loading for modals and heavy components",
+            "Debounced search inputs",
+            "Infinite scroll for long lists"
+        ]
+    },
+    "accessibility": {
+        "features": [
+            "Semantic HTML",
+            "ARIA labels",
+            "Keyboard navigation",
+            "Focus management",
+            "Screen reader support",
+            "Color contrast compliance"
+        ]
+    },
+    "testing": {
+        "unit": "Jest + React Testing Library",
+        "e2e": "Playwright (optional)",
+        "coverage": "Critical paths and forms"
+    },
+    "deployment": {
+        "platform": "Vercel (recommended for Next.js)",
+        "environment": {
+            "NEXT_PUBLIC_API_URL": "Backend API URL",
+            "NEXT_PUBLIC_APP_URL": "Frontend URL"
+        }
+    }
+}
